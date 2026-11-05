@@ -1,0 +1,161 @@
+/* ============================================================
+   车牌地理 · 设计 token
+   风格：编辑极简主义 —— 纸张暖白 / 近黑炭，石灰黄 + 珊瑚橙双强调，
+         serif 标题 + sans 无衬线 UI，细线分割，小圆角，扁平无阴影无渐变。
+   ============================================================ */
+
+:root {
+  /* 字体 */
+  --font-display: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
+  --font-ui: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --font-plate: 'Bahnschrift', 'DIN Alternate', 'Arial Narrow', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Bahnschrift', 'SF Mono', 'Consolas', monospace;
+
+  /* 中立色 */
+  --bg: #f5f3ed;
+  --bg-soft: #eceae3;
+  --panel: #fbfaf6;
+  --stage: #161713;
+  --stage-2: #111210;
+  --ink: #181916;
+  --muted: #7a7870;
+  --faint: #b4b2a8;
+  --line: #e2dfd3;
+  --line-strong: #b9b4a3;
+
+  /* 强调色 */
+  --accent: #c6f04b;        /* 石灰黄 —— 选中/激活 */
+  --accent-ink: #1c220a;    /* 石灰黄上的字 */
+  --accent2: #ff6a45;       /* 珊瑚橙 —— 强调/计数/号牌 */
+  --accent2-soft: #ffe6dd;
+
+  /* stage 面板内文字 */
+  --stage-ink: #f4f2e9;
+  --stage-muted: #9b998f;
+
+  /* 地图 */
+  --map-land: #eae7db;
+  --map-land-hover: #d9d5c6;
+  --map-line: #c2bcab;
+  --map-label: #56544b;
+  --map-label-hover: #181916;
+
+  /* 号牌 chip */
+  --chip-bg: #181916;
+  --chip-ink: #ffffff;
+  --chip-line: rgba(255, 255, 255, 0.16);
+
+  --shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.04);
+  --grain-opacity: 0.14;
+}
+
+[data-theme='dark'] {
+  --bg: #101010;
+  --bg-soft: #1a1a18;
+  --panel: #171712;
+  --stage: #0b0b0a;
+  --stage-2: #070706;
+  --ink: #efede5;
+  --muted: #a2a096;
+  --faint: #6f6e64;
+  --line: #2d2d25;
+  --line-strong: #4a483d;
+
+  --accent: #d9ff5f;
+  --accent-ink: #1a210a;
+  --accent2: #ff7350;
+  --accent2-soft: #3a1f16;
+
+  --stage-ink: #f4f2e9;
+  --stage-muted: #a09e94;
+
+  --map-land: #20201c;
+  --map-land-hover: #2b2b25;
+  --map-line: #4a483c;
+  --map-label: #b8b5a8;
+  --map-label-hover: #efede5;
+
+  --chip-bg: #111210;
+  --chip-ink: #f4f2e9;
+  --chip-line: rgba(255, 255, 255, 0.25);
+
+  --shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.5);
+  --grain-opacity: 0.22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* 顶部与侧栏滚动条 */
+.rail-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.rail-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 4px;
+}
+.rail-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes railIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
